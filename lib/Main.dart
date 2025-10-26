@@ -18,7 +18,6 @@ import 'firebase_options.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  addDataToFirestore();
   runApp(
     ProviderScope(
       child: MaterialApp(
@@ -140,17 +139,5 @@ class _CustomBottomNavState extends State<CustomBottomNav> {
         ),
       ),
     );
-  }
-}
-
-void addDataToFirestore() async {
-  final db = FirebaseFirestore.instance;
-
-  for(final food in FoodCategory.values) {
-    await db.collection('mealsCategory').doc()
-        .set({
-      'name': food.name,
-      'image': food.image,
-    });
   }
 }

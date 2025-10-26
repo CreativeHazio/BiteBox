@@ -3,6 +3,8 @@ import 'package:first_app/styles/Colors.dart';
 import 'package:first_app/styles/Styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 import 'FoodCardProvider.dart';
 
@@ -23,8 +25,14 @@ Widget FoodCard({
         children: [
           Positioned.fill(
             child: Hero(
-              tag: food.name,
-              child: Image.asset(food.image, height: 400, fit: BoxFit.cover),
+              tag: food.id,
+              child: CachedNetworkImage(
+                height: 400,
+                fit: BoxFit.cover,
+                placeholder: (ctx, url) => Image.memory(kTransparentImage),
+                errorWidget: (ctx, url, error) => Icon(Icons.error),
+                imageUrl: food.image,
+              ),
             ),
           ),
           Positioned.fill(
@@ -52,12 +60,16 @@ Widget FoodCard({
                 children: [
                   Text(
                     food.name,
-                    style: kTitleMediumStyle.copyWith(color: MealsAppColor.white),
+                    style: kTitleMediumStyle.copyWith(
+                      color: MealsAppColor.white,
+                    ),
                   ),
                   SizedBox(height: 5),
                   Text(
                     food.basePrice,
-                    style: kTitleMediumStyle.copyWith(color: MealsAppColor.white),
+                    style: kTitleMediumStyle.copyWith(
+                      color: MealsAppColor.white,
+                    ),
                   ),
                 ],
               ),
@@ -77,7 +89,9 @@ Widget FoodCard({
                       SizedBox(width: 5),
                       Text(
                         food.calories,
-                        style: kTitleMediumStyle.copyWith(color: MealsAppColor.white),
+                        style: kTitleMediumStyle.copyWith(
+                          color: MealsAppColor.white,
+                        ),
                       ),
                     ],
                   ),
@@ -87,7 +101,9 @@ Widget FoodCard({
                       SizedBox(width: 5),
                       Text(
                         food.timeToCook,
-                        style: kTitleMediumStyle.copyWith(color: MealsAppColor.white),
+                        style: kTitleMediumStyle.copyWith(
+                          color: MealsAppColor.white,
+                        ),
                       ),
                     ],
                   ),

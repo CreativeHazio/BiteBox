@@ -1,6 +1,8 @@
 import 'package:first_app/core/model/Food.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 import '../../../styles/Colors.dart';
 import '../../../styles/Styles.dart';
@@ -181,13 +183,18 @@ Widget FoodDetailSection(BuildContext context, WidgetRef ref, Food food) {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Hero(
-            tag: food.name,
+            tag: food.id,
             child: SizedBox(
               width: 200,
               height: 240,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: Image.asset(food.image, fit: BoxFit.cover),
+                child: CachedNetworkImage(
+                  fit: BoxFit.cover,
+                  placeholder: (ctx, url) => Image.memory(kTransparentImage),
+                  errorWidget: (ctx, url, error) => Icon(Icons.error),
+                  imageUrl: food.image,
+                ),
               ),
             ),
           ),
@@ -345,7 +352,12 @@ Widget FoodExtraIngredientItem(
                     topLeft: Radius.circular(16),
                     bottomLeft: Radius.circular(16),
                   ),
-                  child: Image.asset(extraIngredients.image, fit: BoxFit.cover),
+                  child: CachedNetworkImage(
+                    fit: BoxFit.cover,
+                    placeholder: (ctx, url) => Image.memory(kTransparentImage),
+                    errorWidget: (ctx, url, error) => Icon(Icons.error),
+                    imageUrl: extraIngredients.image,
+                  ),
                 ),
               ),
               SizedBox(width: 20),
