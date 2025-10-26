@@ -1,0 +1,71 @@
+import 'package:first_app/styles/Colors.dart';
+import 'package:first_app/styles/Styles.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/model/OfferCard.dart';
+
+Widget OfferCardWidget({
+  required Function() action,
+  required OfferCard offerCard,
+}) {
+  return Container(
+    padding: EdgeInsetsGeometry.only(left: 20, right: 10),
+    width: double.infinity,
+    height: 150,
+    decoration: BoxDecoration(
+      gradient: LinearGradient(
+        colors: [
+          MealsAppColor.strawberryRed,
+          MealsAppColor.watermelonRed,
+        ],
+      ),
+      borderRadius: BorderRadius.circular(16),
+    ),
+
+    child: Stack(
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                offerCard.name,
+                style: kTitleMediumStyle.copyWith(color: MealsAppColor.white),
+              ),
+              Text(
+                offerCard.discount,
+                style: kTitleLargeStyle.copyWith(color: MealsAppColor.white),
+              ),
+              Text(offerCard.dateRange, style: kSubtitleStyle.copyWith(color: MealsAppColor.white)),
+              SizedBox(height: 10),
+              FilledButton(
+                onPressed: action,
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.redAccent,
+                ),
+                child: Text(
+                  "Get Now",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+        ),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: Image.asset(
+              "assets/images/burger-fries-removebg.png",
+              fit: BoxFit.cover,
+              width: 170,
+              height: 150,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}

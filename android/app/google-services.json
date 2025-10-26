@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "58389629833",
+    "project_id": "timeless-software",
+    "storage_bucket": "timeless-software.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:58389629833:android:704548bd8b077cca4fef58",
+        "android_client_info": {
+          "package_name": "com.creativehazio.first_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEIeiSHUCEVzxqUrJpTd6PniVwlVe-s90"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:58389629833:android:5a2b8dad6f4a6f0c4fef58",
+        "android_client_info": {
+          "package_name": "com.timeless.paybuddy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEIeiSHUCEVzxqUrJpTd6PniVwlVe-s90"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

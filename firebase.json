@@ -1,0 +1,30 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "timeless-software",
+          "appId": "1:58389629833:android:704548bd8b077cca4fef58",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "timeless-software",
+          "appId": "1:58389629833:ios:95438c89f359c5654fef58",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "timeless-software",
+          "configurations": {
+            "android": "1:58389629833:android:704548bd8b077cca4fef58",
+            "ios": "1:58389629833:ios:95438c89f359c5654fef58"
+          }
+        }
+      }
+    }
+  }
+}
