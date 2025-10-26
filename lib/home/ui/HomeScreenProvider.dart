@@ -1,3 +1,4 @@
+import 'package:first_app/core/data/remote/MealsFirestoreData.dart';
 import 'package:first_app/home/model/FoodCategory.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';

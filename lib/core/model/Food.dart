@@ -151,8 +151,12 @@ class Food {
       countAddedToCart: map['countAddedToCart'] as int,
       isFavorite: map['isFavorite'] as bool,
       rating: FoodRating.fromMap(map['rating']),
-      sizes: map['sizes'] as List<FoodSize>,
-      extraIngredients: map['extraIngredients'] as List<FoodExtraIngredients>,
+      sizes: List<FoodSize>.from(
+        (map['sizes'] as List).map((x) => FoodSize.fromMap(x)),
+      ),
+      extraIngredients: List<FoodExtraIngredients>.from(
+        (map['extraIngredients'] as List).map((x) => FoodExtraIngredients.fromMap(x)),
+      ),
     );
   }
 

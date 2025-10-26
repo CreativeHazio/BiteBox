@@ -8,6 +8,7 @@ import 'package:first_app/styles/Colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/data/remote/MealsFirestoreData.dart';
 import '../../core/ui/FoodCard/FoodCardProvider.dart';
 import '../../styles/Styles.dart';
 import '../model/FoodCategory.dart';
@@ -59,7 +60,9 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isDarkMode =
         (MediaQuery.of(context).platformBrightness == Brightness.dark) == true;
-    final foods = ref.watch(foodListProvider);
+
+    final meals = ref.watch(firestoreMealsProvider);
+    final mealsCategory = ref.watch(firestoreMealsCategoryProvider);
 
     return Container(
       margin: EdgeInsets.only(left: 16, right: 16),
@@ -78,10 +81,12 @@ class HomeScreen extends ConsumerWidget {
                       : kSubtitleStyle,
                 ),
                 SizedBox(height: 5),
-                Text("Foodie", style: isDarkMode
-                    ? kTitleMediumStyle.copyWith(color: MealsAppColor.white)
-                    : kTitleMediumStyle,
-                )
+                Text(
+                  "Foodie",
+                  style: isDarkMode
+                      ? kTitleMediumStyle.copyWith(color: MealsAppColor.white)
+                      : kTitleMediumStyle,
+                ),
               ],
             ),
             actions: [
@@ -114,11 +119,21 @@ class HomeScreen extends ConsumerWidget {
           SliverToBoxAdapter(
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (final category in FoodCategory.values)
-                    FoodCategoryItem(category: category),
-                ],
+              child: mealsCategory.when(
+                data: (data) {
+                  final categories = data.docs.map((data) => FoodCategoryModel.fromFirestore(data.data())).toList();
+                  return Row(
+                    children: List.generate(categories.length, (index) {
+                      return FoodCategoryItem(category: categories[index]);
+                    }),
+                  );
+                },
+                error: (error, stacktrace) {
+                  return Text(error.toString());
+                },
+                loading: () {
+                  return CircularProgressIndicator();
+                },
               ),
             ),
           ),
@@ -138,32 +153,48 @@ class HomeScreen extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("Best Seller", style: isDarkMode
-                    ? kTitleLargeStyle.copyWith(color: MealsAppColor.white)
-                    : kTitleLargeStyle),
+                Text(
+                  "Best Seller",
+                  style: isDarkMode
+                      ? kTitleLargeStyle.copyWith(color: MealsAppColor.white)
+                      : kTitleLargeStyle,
+                ),
                 TextButton(onPressed: () {}, child: Text("See All")),
               ],
             ),
           ),
-          SliverGrid(
-            delegate: SliverChildBuilderDelegate((context, index) {
-              final food = foods[index];
-              return FoodCard(
-                addToCart: () {},
-                addToFavorites: () {},
-                food: food,
-                navigateToFoodDetail: () {
-                  _navigateToFoodDetail(context, food);
-                },
-                ref: ref,
+          meals.when(
+            data: (data) {
+              final foods = data.docs
+                  .map((snapshot) => Food.fromMap(snapshot.data()))
+                  .toList();
+              return SliverGrid(
+                delegate: SliverChildBuilderDelegate((context, index) {
+                  final food = foods[index];
+                  return FoodCard(
+                    addToCart: () {},
+                    addToFavorites: () {},
+                    food: food,
+                    navigateToFoodDetail: () {
+                      _navigateToFoodDetail(context, food);
+                    },
+                    ref: ref,
+                  );
+                }, childCount: foods.length),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 0.7,
+                ),
               );
-            }, childCount: foods.length),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 0.7,
-            ),
+            },
+            error: (err, stacktrace) {
+              return SliverToBoxAdapter(child: Text(err.toString()));
+            },
+            loading: () {
+              return SliverToBoxAdapter(child: CircularProgressIndicator());
+            },
           ),
         ],
       ),
