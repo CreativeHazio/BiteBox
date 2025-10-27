@@ -1,23 +1,42 @@
 import 'package:first_app/favourite/model/FavouriteFood.dart';
-import 'package:first_app/home/model/FoodCategory.dart';
 import '../../../core/model/Food.dart';
 
 extension FavouritefoodMapper on FavouriteFood {
-  Food toFood() {
+  Food get toFood {
     return Food(
       id: id,
       name: name,
-      subtitle: '', // no subtitle in FavouriteFood
+      subtitle: subtitle,
       image: image,
       basePrice: basePrice,
       calories: calories,
       timeToCook: timeToCook,
-      category: null, // or any default you prefer
+      category: category,
       countAddedToCart: countAddedToCart,
       isFavorite: isFavorite,
-      rating: null, // no rating in FavouriteFood
-      sizes: const [], // empty by default
-      extraIngredients: const [], // empty by default
+      rating: rating,
+      sizes: sizes,
+      extraIngredients: extraIngredients,
+    );
+  }
+}
+
+extension FoodMapper on Food {
+  FavouriteFood get toFavouriteFood {
+    return FavouriteFood(
+      id: id,
+      name: name,
+      subtitle: subtitle,
+      image: image,
+      basePrice: basePrice,
+      calories: calories,
+      timeToCook: timeToCook,
+      category: category,
+      countAddedToCart: countAddedToCart,
+      isFavorite: isFavorite,
+      rating: rating,
+      sizes: sizes,
+      extraIngredients: extraIngredients,
     );
   }
 }

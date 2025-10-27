@@ -150,7 +150,7 @@ class Food {
       category: FoodCategory.values.firstWhere((cat) => cat.name == map['category']),
       countAddedToCart: map['countAddedToCart'] as int,
       isFavorite: map['isFavorite'] as bool,
-      rating: FoodRating.fromMap(map['rating']),
+      rating: map['rating'] != null ? FoodRating.fromMap(map['rating']) : null,
       sizes: List<FoodSize>.from(
         (map['sizes'] as List).map((x) => FoodSize.fromMap(x)),
       ),

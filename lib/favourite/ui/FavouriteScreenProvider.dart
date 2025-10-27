@@ -6,18 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/repository/FavoriteRepository.dart';
 
-final favouriteNotifierProvider = AsyncNotifierProvider<FavouriteScreenNotifier, List<FavouriteFood>>(
-  FavouriteScreenNotifier.new,
-);
-
-class FavouriteScreenNotifier extends AsyncNotifier<List<FavouriteFood>> {
-  @override
-  FutureOr<List<FavouriteFood>> build() {
-    return ref.read(favouriteRepositoryProvider).getAllFavourites();
-  }
-
-  void removeFromFavourite() {
-
-  }
-
-}
+final favouritesListProvider = FutureProvider.autoDispose<List<FavouriteFood>>((ref) async {
+  final repo = ref.read(favouritesRepositoryProvider);
+  return repo.getFavorites();
+});

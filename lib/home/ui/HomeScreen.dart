@@ -137,7 +137,7 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
           ),
-          SliverToBoxAdapter(child: SizedBox(height: 20)),
+          const SliverToBoxAdapter(child: SizedBox(height: 20)),
           SliverToBoxAdapter(
             child: OfferCardWidget(
               action: () => _openBottomSheet(context),
@@ -193,7 +193,7 @@ class HomeScreen extends ConsumerWidget {
               return SliverToBoxAdapter(child: Text(err.toString()));
             },
             loading: () {
-              return SliverToBoxAdapter(child: CircularProgressIndicator());
+              return const SliverToBoxAdapter(child: CircularProgressIndicator());
             },
           ),
         ],

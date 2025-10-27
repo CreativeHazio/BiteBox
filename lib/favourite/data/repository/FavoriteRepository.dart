@@ -1,37 +1,53 @@
 import 'dart:ffi';
-
-import 'package:first_app/core/Constants.dart';
-import 'package:first_app/favourite/model/FavouriteFood.dart';
+import 'package:first_app/favourite/data/local/FavouritesDao.dart';
+import 'package:first_app/favourite/data/mapper/FavouriteFoodMapper.dart';
+import 'package:first_app/favourite/data/remote/FavouritesFirestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/data/local/MealsAppDB.dart';
+import '../../../core/model/Food.dart';
+import '../../model/FavouriteFood.dart';
 
-final favouriteRepositoryProvider = Provider(
-  (ref) => FavouriteRepository(ref: ref),
-);
+final favouritesRepositoryProvider = Provider((ref) {
+  final favouritesDao = ref.watch(favouriteDaoProvider);
+  final favouritesFirestore = ref.watch(favouriteFirestoreProvider);
 
-class FavouriteRepository {
-  final Ref ref;
+  return FavouritesRepository(
+    favouritesDao: favouritesDao,
+    favouritesFirestore: favouritesFirestore,
+  );
+});
 
-  const FavouriteRepository({required this.ref});
+class FavouritesRepository {
+  final FavouritesDao favouritesDao;
+  final FavouritesFirestore favouritesFirestore;
 
-  Future<List<FavouriteFood>> getAllFavourites() async {
-    final favouritesDB = await ref.watch(mealsAppFavouriteDB);
-    final data = await favouritesDB.query(Constants.favouriteTableName);
+  const FavouritesRepository({
+    required this.favouritesDao,
+    required this.favouritesFirestore,
+  });
 
-    final favouritesList = data.map(
-      (row) => FavouriteFood(
-        id: row['id'] as String,
-        name: row['name'] as String,
-        image: row['image'] as String,
-        basePrice: row['base_price'] as String,
-        calories: row['calories'] as String,
-        timeToCook: row['time_to_cook'] as String,
-        countAddedToCart: row['count_added_to_cart'] as int,
-        isFavorite: row['isFavorite'] as bool,
-      ),
-    ).toList();
+  Future<void> toggleFavorite(Food food, bool isFavorite) async {
+    if (isFavorite) {
+      await favouritesDao.insertFavorite(food);
+      try {
+        await favouritesFirestore.addToFavorites(food);
+      } catch (_) {}
+    } else {
+      await favouritesDao.removeFavorite(food.id);
+      try {
+        await favouritesFirestore.removeFromFavorites(food.id);
+      } catch (_) {}
+    }
+  }
 
-    return favouritesList;
+  Future<List<FavouriteFood>> getFavorites() async {
+    final localFavorites = await favouritesDao.getAllFavorites();
+    try {
+      final remoteFavorites = await favouritesFirestore.getFavorites();
+      await favouritesDao.replaceAll(remoteFavorites);
+      return remoteFavorites.map((food) => food.toFavouriteFood).toList();
+    } catch (_) {
+      return localFavorites;
+    }
   }
 }
