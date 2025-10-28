@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:first_app/cart/ui/CartScreen.dart';
+import 'package:first_app/core/Constants.dart';
 import 'package:first_app/home/model/FoodCategory.dart';
 import 'package:first_app/home/ui/HomeScreen.dart';
 import 'package:first_app/profile/ProfileScreen.dart';
@@ -14,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/dummyData/FoodDD.dart';
 import 'favourite/ui/FavouriteScreen.dart';
 import 'firebase_options.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -139,5 +141,13 @@ class _CustomBottomNavState extends State<CustomBottomNav> {
         ),
       ),
     );
+  }
+}
+
+void addDataToFirestore() async {
+  final firestore = FirebaseFirestore.instance;
+
+  for (final food in foodDD) {
+    await firestore.collection('meals').doc(food.id).set(food.toMap());
   }
 }

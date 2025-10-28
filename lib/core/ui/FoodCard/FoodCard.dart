@@ -123,7 +123,10 @@ Widget FoodCard({
                     width: 26,
                     height: 26,
                     child: IconButton(
-                      onPressed: () => notifier.toggleFavorite(),
+                      onPressed: () {
+                        notifier.toggleFavorite(food);
+                        addToFavorites();
+                      },
                       style: IconButton.styleFrom(
                         padding: EdgeInsets.zero,
                         iconSize: 16,
