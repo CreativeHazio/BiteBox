@@ -62,13 +62,11 @@ class FoodCardProvider extends Notifier<FoodCardUiState> {
   }
 
   void toggleFavorite(Food food) async {
-    print(state.isFavorite);
     final updated = !(state.isFavorite);
     state = state.copyWith(isFavorite: updated);
 
     // Update in favourites
     final favouritesRepo = ref.read(favouritesRepositoryProvider);
     await favouritesRepo.toggleFavorite(food, state.isFavorite);
-    print(state.isFavorite);
   }
 }

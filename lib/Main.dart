@@ -15,9 +15,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/dummyData/FoodDD.dart';
 import 'favourite/ui/FavouriteScreen.dart';
 import 'firebase_options.dart';
-import 'package:sqflite/sqflite.dart' as sql;
-import 'package:sqflite/sqlite_api.dart';
-import 'package:path/path.dart' as path;
 
 
 void main() async {
