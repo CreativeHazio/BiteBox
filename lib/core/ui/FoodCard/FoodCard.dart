@@ -151,7 +151,7 @@ Widget FoodCard({
                         height: 26,
                         child: IconButton(
                           onPressed: () {
-                            notifier.addToCart();
+                            notifier.addToCart(food);
                           },
                           style: IconButton.styleFrom(
                             padding: EdgeInsets.zero,

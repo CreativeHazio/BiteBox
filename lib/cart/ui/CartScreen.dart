@@ -1,11 +1,10 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/dummyData/FoodCartItemDD.dart';
 import '../../styles/Colors.dart';
 import '../../styles/Styles.dart';
-import '../model/FoodCartItem.dart';
+import '../domain/model/MealCartItem.dart';
 
 class CartScreen extends ConsumerWidget {
   const CartScreen({super.key});
@@ -68,11 +67,11 @@ class CartScreen extends ConsumerWidget {
             SliverToBoxAdapter(child: SizedBox(height: 20)),
             SliverList(
               delegate: SliverChildListDelegate([
-                for (final cartItem in foodCartItemDD)
+                for (final cartItem in mealCartItemDD)
                   CartItem(context, cartItem),
-                for (final cartItem in foodCartItemDD)
+                for (final cartItem in mealCartItemDD)
                   CartItem(context, cartItem),
-                for (final cartItem in foodCartItemDD)
+                for (final cartItem in mealCartItemDD)
                   CartItem(context, cartItem),
               ]),
             ),
@@ -178,7 +177,7 @@ class _PromoHeaderDelegate extends SliverPersistentHeaderDelegate {
   }
 }
 
-Widget CartItem(BuildContext context, FoodCartItem cartItem) {
+Widget CartItem(BuildContext context, MealCartItem cartItem) {
   final isDarkMode =
       (MediaQuery.of(context).platformBrightness == Brightness.dark) == true;
 
@@ -261,7 +260,7 @@ Widget CartItem(BuildContext context, FoodCartItem cartItem) {
                     ),
                   ),
                   Text(
-                    cartItem.count,
+                    cartItem.countAddedToCart.toString(),
                     style: isDarkMode
                         ? kSubtitleStyle.copyWith(color: MealsAppColor.white)
                         : kSubtitleStyle,

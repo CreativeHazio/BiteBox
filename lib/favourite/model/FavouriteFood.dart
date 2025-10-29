@@ -48,8 +48,12 @@ class FavouriteFood {
       'countAddedToCart': this.countAddedToCart,
       'isFavorite': this.isFavorite ? 0 : 1,
       'rating': rating != null ? jsonEncode(rating!.toMap()) : null,
-      'sizes': sizes != null ? jsonEncode(sizes!.map((s) => s.toMap()).toList()) : null,
-      'extraIngredients': extraIngredients != null ? jsonEncode(extraIngredients!.map((e) => e.toMap()).toList()) : null
+      'sizes': sizes != null
+          ? jsonEncode(sizes!.map((s) => s.toMap()).toList())
+          : null,
+      'extraIngredients': extraIngredients != null
+          ? jsonEncode(extraIngredients!.map((e) => e.toMap()).toList())
+          : null,
     };
   }
 
@@ -62,7 +66,9 @@ class FavouriteFood {
       basePrice: map['basePrice'] as String,
       calories: map['calories'] as String,
       timeToCook: map['timeToCook'] as String,
-      category: FoodCategory.values.firstWhere((cat) => cat.name == map['category']),
+      category: FoodCategory.values.firstWhere(
+        (cat) => cat.name == map['category'],
+      ),
       countAddedToCart: map['countAddedToCart'] as int,
       isFavorite: map['isFavorite'] as int == 0 ? true : false,
       rating: map['rating'] != null
@@ -70,18 +76,18 @@ class FavouriteFood {
           : null,
       sizes: map['sizes'] != null
           ? List<FoodSize>.from(
-        (jsonDecode(map['sizes']) as List)
-            .map((x) => FoodSize.fromMap(x)),
-      )
+              (jsonDecode(map['sizes']) as List).map(
+                (x) => FoodSize.fromMap(x),
+              ),
+            )
           : [],
       extraIngredients: map['extraIngredients'] != null
           ? List<FoodExtraIngredients>.from(
-        (jsonDecode(map['extraIngredients']) as List)
-            .map((x) => FoodExtraIngredients.fromMap(x)),
-      )
+              (jsonDecode(map['extraIngredients']) as List).map(
+                (x) => FoodExtraIngredients.fromMap(x),
+              ),
+            )
           : [],
     );
   }
-
-
 }
