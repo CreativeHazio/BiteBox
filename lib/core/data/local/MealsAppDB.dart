@@ -8,18 +8,44 @@ import 'package:path/path.dart' as path;
 final mealsAppCartDB = Provider<Future<Database>>((ref) async {
   final dbPath = await sql.getDatabasesPath();
   return sql.openDatabase(
-    path.join(dbPath, Constants.favouriteTableName),
-    onCreate: (db, version) {
-      return db.execute('''
-          CREATE TABLE cart (
-            id TEXT PRIMARY KEY,
-            name TEXT NOT NULL,
-            subtitle TEXT NOT NULL,
-            image TEXT,
-            base_price TEXT,
-            count_added_to_cart INTEGER DEFAULT 0,
-          )
-      ''');
+    path.join(dbPath, Constants.databaseName),
+    onCreate: (db, version) async {
+      await db.execute('''
+              CREATE TABLE ${Constants.favouriteTableName} (
+              id TEXT PRIMARY KEY, 
+              name TEXT NOT NULL, 
+              subtitle TEXT, 
+              image TEXT,
+              basePrice TEXT,
+              calories TEXT,
+              timeToCook TEXT,
+              category TEXT,
+              countAddedToCart INTEGER DEFAULT 0,
+              isFavorite INTEGER NOT NULL CHECK (isFavorite IN (0, 1)),
+              rating TEXT,
+              sizes TEXT,
+              extraIngredients TEXT)
+        ''');
+
+      await db.execute('''
+              CREATE TABLE ${Constants.cartTableName} (
+              id TEXT PRIMARY KEY, 
+              name TEXT NOT NULL, 
+              subtitle TEXT, 
+              image TEXT,
+              basePrice TEXT,
+              calories TEXT,
+              timeToCook TEXT,
+              category TEXT,
+              countAddedToCart INTEGER DEFAULT 0,
+              isFavorite INTEGER NOT NULL CHECK (isFavorite IN (0, 1)),
+              rating TEXT,
+              sizes TEXT,
+              extraIngredients TEXT,
+              selectedSizeIndex INTEGER,
+              selectedExtraIngredientsIndex TEXT
+              )
+        ''');
     },
     version: 1,
   );

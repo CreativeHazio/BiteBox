@@ -16,10 +16,16 @@ import 'core/dummyData/FoodDD.dart';
 import 'favourite/ui/FavouriteScreen.dart';
 import 'firebase_options.dart';
 
+import 'package:sqflite/sqflite.dart' as sql;
+import 'package:sqflite/sqlite_api.dart';
+import 'package:path/path.dart' as path;
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // final dbPath = await sql.getDatabasesPath();
+  // await sql.deleteDatabase(path.join(dbPath, Constants.databaseName));
   runApp(
     ProviderScope(
       child: MaterialApp(

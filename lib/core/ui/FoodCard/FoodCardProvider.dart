@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:first_app/cart/domain/repoImpl/CartRepositoryImpl.dart';
 import 'package:first_app/core/data/remote/MealsFirestoreData.dart';
 import 'package:first_app/core/dummyData/FoodDD.dart';
 import 'package:first_app/core/model/Food.dart';
@@ -53,12 +54,13 @@ class FoodCardProvider extends Notifier<FoodCardUiState> {
     );
   }
 
-  void addToCart() {
-    // final updated = state.copyWith(
-    //   amountAddedToCart: state.amountAddedToCart + 1,
-    // );
-    //
-    // state = updated;
+  void addToCart(Food food) async {
+    state = state.copyWith(
+      amountAddedToCart: state.amountAddedToCart + 1,
+    );
+
+    final cartRepo = ref.watch(cartRepositoryProvider);
+    await cartRepo.addMealToCart(food, state.amountAddedToCart, null, null);
   }
 
   void toggleFavorite(Food food) async {
